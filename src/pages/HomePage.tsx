@@ -47,11 +47,11 @@ export function HomePage() {
             I teach managers how to build with AI and put it to work across their organizations.
           </p>
           <div className="actions">
-            <Link className="btn btn-primary" to="/consulting">
-              AI Consulting
-            </Link>
-            <Link className="btn btn-ghost" to="/teaching">
+            <Link className="btn btn-primary" to="/teaching">
               View Teaching
+            </Link>
+            <Link className="btn btn-ghost" to="/consulting">
+              AI Consulting
             </Link>
           </div>
           <div className="interest-row">
