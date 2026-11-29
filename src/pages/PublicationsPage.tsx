@@ -5,8 +5,8 @@ export function PublicationsPage() {
     <>
       <section className="page-hero">
         <div className="container">
-          <p className="kicker">Writing</p>
-          <h1>Publications</h1>
+          <p className="kicker">Publications</p>
+          <h1>Research</h1>
           <p className="page-lead">
             Peer-reviewed research on social media, information operations, AI-adjacent systems, and
             network science.

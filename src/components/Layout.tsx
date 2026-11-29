@@ -1,18 +1,18 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 import { useEffect, useState, type ReactNode } from "react";
 import { asset } from "../lib/asset";
 
 const links = [
   { to: "/teaching", label: "Teaching" },
-  { to: "/publications", label: "Publications" },
-  { to: "/arcade", label: "Arcade of Alexandria" },
-  { to: "/metaverse", label: "Metaverse" },
+  { to: "/projects", label: "AI Projects" },
+  { to: "/research", label: "Research" },
   { to: "/consulting", label: "Consulting" },
 ];
 
 export function Layout({ children }: { children: ReactNode }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -45,7 +45,12 @@ export function Layout({ children }: { children: ReactNode }) {
               <NavLink
                 key={l.to}
                 to={l.to}
-                className={({ isActive }) => (isActive ? "active" : undefined)}
+                className={({ isActive }) =>
+                  isActive ||
+                  (l.to === "/projects" && ["/arcade", "/metaverse"].includes(pathname))
+                    ? "active"
+                    : undefined
+                }
                 onClick={() => setOpen(false)}
               >
                 {l.label}
